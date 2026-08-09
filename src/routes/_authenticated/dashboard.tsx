@@ -15,7 +15,7 @@ import {
 } from "recharts";
 import { AlertTriangle, CalendarClock, Briefcase, TrendingUp } from "lucide-react";
 import { useInternships } from "@/hooks/useInternships";
-import { STATUSES, STATUS_META, daysUntil } from "@/lib/internships";
+import { STATUSES, STATUS_META, daysUntil, type Status } from "@/lib/internships";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -72,7 +72,7 @@ function DashboardPage() {
     value: counts[s],
     fill: STATUS_META[s].chart,
   }));
-  const pieData = barData.filter((d) => d.value > 0);
+  const pieData = barData.filter((d) => (d.value ?? 0) > 0);
 
   // Journey: how far the furthest application has progressed.
   const journeyStep = data.reduce((max, i) => Math.max(max, STATUS_META[i.status].step), 0);
