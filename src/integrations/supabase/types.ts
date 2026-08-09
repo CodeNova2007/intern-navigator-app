@@ -14,7 +14,102 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      internships: {
+        Row: {
+          application_link: string | null
+          company: string
+          created_at: string
+          date_applied: string | null
+          deadline: string | null
+          id: string
+          interview_date: string | null
+          location: string | null
+          notes: string | null
+          role: string
+          skills: string[]
+          status: Database["public"]["Enums"]["internship_status"]
+          stipend: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          application_link?: string | null
+          company: string
+          created_at?: string
+          date_applied?: string | null
+          deadline?: string | null
+          id?: string
+          interview_date?: string | null
+          location?: string | null
+          notes?: string | null
+          role: string
+          skills?: string[]
+          status?: Database["public"]["Enums"]["internship_status"]
+          stipend?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          application_link?: string | null
+          company?: string
+          created_at?: string
+          date_applied?: string | null
+          deadline?: string | null
+          id?: string
+          interview_date?: string | null
+          location?: string | null
+          notes?: string | null
+          role?: string
+          skills?: string[]
+          status?: Database["public"]["Enums"]["internship_status"]
+          stipend?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          college: string | null
+          course: string | null
+          created_at: string
+          full_name: string | null
+          github_url: string | null
+          graduation_year: number | null
+          id: string
+          linkedin_url: string | null
+          updated_at: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          college?: string | null
+          course?: string | null
+          created_at?: string
+          full_name?: string | null
+          github_url?: string | null
+          graduation_year?: number | null
+          id: string
+          linkedin_url?: string | null
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          college?: string | null
+          course?: string | null
+          created_at?: string
+          full_name?: string | null
+          github_url?: string | null
+          graduation_year?: number | null
+          id?: string
+          linkedin_url?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -23,7 +118,13 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      internship_status:
+        | "saved"
+        | "applied"
+        | "assessment"
+        | "interview"
+        | "selected"
+        | "rejected"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +251,15 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      internship_status: [
+        "saved",
+        "applied",
+        "assessment",
+        "interview",
+        "selected",
+        "rejected",
+      ],
+    },
   },
 } as const
