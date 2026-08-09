@@ -45,14 +45,15 @@ function DashboardPage() {
   const { data = [], isLoading } = useInternships();
 
   const counts = useMemo(() => {
-    const base = Object.fromEntries(STATUSES.map((s) => [s, 0])) as Record<string, number>;
-    for (const item of data) base[item.status] += 1;
+    const base = Object.fromEntries(STATUSES.map((s) => [s, 0])) as Record<Status, number>;
+    for (const item of data) base[item.status] = (base[item.status] ?? 0) + 1;
     return base;
   }, [data]);
 
   const total = data.length;
-  const active = total - counts.rejected;
-  const successRate = total ? Math.round((counts.selected / total) * 100) : 0;
+  const active = total - counts["rejected"];
+  const successRate = total ? Math.round((counts["selected"] / total) * 100) : 0;
+
 
   // Deadlines within the next 30 days, soonest first.
   const upcomingDeadlines = data
