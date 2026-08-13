@@ -14,6 +14,98 @@ export type Database = {
   }
   public: {
     Tables: {
+      applications: {
+        Row: {
+          created_at: string
+          id: string
+          interview_date: string | null
+          notes: string | null
+          opening_id: string
+          status: Database["public"]["Enums"]["application_status"]
+          student_id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          interview_date?: string | null
+          notes?: string | null
+          opening_id: string
+          status?: Database["public"]["Enums"]["application_status"]
+          student_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          interview_date?: string | null
+          notes?: string | null
+          opening_id?: string
+          status?: Database["public"]["Enums"]["application_status"]
+          student_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "applications_opening_id_fkey"
+            columns: ["opening_id"]
+            isOneToOne: false
+            referencedRelation: "job_openings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      companies: {
+        Row: {
+          created_at: string
+          description: string | null
+          id: string
+          industry: string | null
+          name: string
+          owner_id: string | null
+          updated_at: string
+          website: string | null
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          industry?: string | null
+          name: string
+          owner_id?: string | null
+          updated_at?: string
+          website?: string | null
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          id?: string
+          industry?: string | null
+          name?: string
+          owner_id?: string | null
+          updated_at?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
+      departments: {
+        Row: {
+          code: string
+          created_at: string
+          name: string
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          name: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          name?: string
+        }
+        Relationships: []
+      }
       internships: {
         Row: {
           application_link: string | null
@@ -68,6 +160,65 @@ export type Database = {
         }
         Relationships: []
       }
+      job_openings: {
+        Row: {
+          company_id: string
+          created_at: string
+          deadline: string | null
+          description: string | null
+          eligible_departments: string[]
+          id: string
+          location: string | null
+          max_backlogs: number
+          min_cgpa: number
+          package_lpa: number | null
+          required_skills: string[]
+          role: string
+          updated_at: string
+          vacancies: number
+        }
+        Insert: {
+          company_id: string
+          created_at?: string
+          deadline?: string | null
+          description?: string | null
+          eligible_departments?: string[]
+          id?: string
+          location?: string | null
+          max_backlogs?: number
+          min_cgpa?: number
+          package_lpa?: number | null
+          required_skills?: string[]
+          role: string
+          updated_at?: string
+          vacancies?: number
+        }
+        Update: {
+          company_id?: string
+          created_at?: string
+          deadline?: string | null
+          description?: string | null
+          eligible_departments?: string[]
+          id?: string
+          location?: string | null
+          max_backlogs?: number
+          min_cgpa?: number
+          package_lpa?: number | null
+          required_skills?: string[]
+          role?: string
+          updated_at?: string
+          vacancies?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "job_openings_company_id_fkey"
+            columns: ["company_id"]
+            isOneToOne: false
+            referencedRelation: "companies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -110,14 +261,111 @@ export type Database = {
         }
         Relationships: []
       }
+      student_profiles: {
+        Row: {
+          backlogs: number
+          certifications: string[]
+          cgpa: number | null
+          created_at: string
+          department: string | null
+          full_name: string | null
+          id: string
+          phone: string | null
+          preferred_roles: string[]
+          resume_url: string | null
+          roll_no: string | null
+          skills: string[]
+          updated_at: string
+          year: number | null
+        }
+        Insert: {
+          backlogs?: number
+          certifications?: string[]
+          cgpa?: number | null
+          created_at?: string
+          department?: string | null
+          full_name?: string | null
+          id: string
+          phone?: string | null
+          preferred_roles?: string[]
+          resume_url?: string | null
+          roll_no?: string | null
+          skills?: string[]
+          updated_at?: string
+          year?: number | null
+        }
+        Update: {
+          backlogs?: number
+          certifications?: string[]
+          cgpa?: number | null
+          created_at?: string
+          department?: string | null
+          full_name?: string | null
+          id?: string
+          phone?: string | null
+          preferred_roles?: string[]
+          resume_url?: string | null
+          roll_no?: string | null
+          skills?: string[]
+          updated_at?: string
+          year?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "student_profiles_department_fkey"
+            columns: ["department"]
+            isOneToOne: false
+            referencedRelation: "departments"
+            referencedColumns: ["code"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      claim_role: {
+        Args: { _code?: string; _role: Database["public"]["Enums"]["app_role"] }
+        Returns: boolean
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
+      app_role: "student" | "officer" | "company"
+      application_status:
+        | "applied"
+        | "shortlisted"
+        | "interviewed"
+        | "selected"
+        | "rejected"
       internship_status:
         | "saved"
         | "applied"
@@ -252,6 +500,14 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      app_role: ["student", "officer", "company"],
+      application_status: [
+        "applied",
+        "shortlisted",
+        "interviewed",
+        "selected",
+        "rejected",
+      ],
       internship_status: [
         "saved",
         "applied",
