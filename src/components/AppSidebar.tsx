@@ -7,6 +7,9 @@ import {
   UserRound,
   LogOut,
   GraduationCap,
+  BarChart3,
+  Building2,
+  IdCard,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import {
@@ -27,6 +30,12 @@ const items = [
   { title: "Internships", url: "/internships", icon: Briefcase },
   { title: "Calendar", url: "/calendar", icon: CalendarDays },
   { title: "Profile", url: "/profile", icon: UserRound },
+];
+
+const placementItems = [
+  { title: "Placement", url: "/placement", icon: BarChart3 },
+  { title: "Openings", url: "/openings", icon: Building2 },
+  { title: "Student profile", url: "/student-profile", icon: IdCard },
 ];
 
 export function AppSidebar() {
