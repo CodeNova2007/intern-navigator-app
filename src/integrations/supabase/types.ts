@@ -14,6 +14,129 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_conversations: {
+        Row: {
+          agent: Database["public"]["Enums"]["ai_agent_kind"]
+          created_at: string
+          id: string
+          merchant_id: string | null
+          title: string | null
+          updated_at: string
+          user_id: string | null
+        }
+        Insert: {
+          agent: Database["public"]["Enums"]["ai_agent_kind"]
+          created_at?: string
+          id?: string
+          merchant_id?: string | null
+          title?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          agent?: Database["public"]["Enums"]["ai_agent_kind"]
+          created_at?: string
+          id?: string
+          merchant_id?: string | null
+          title?: string | null
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_conversations_merchant_id_fkey"
+            columns: ["merchant_id"]
+            isOneToOne: false
+            referencedRelation: "merchants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_messages: {
+        Row: {
+          content: string
+          conversation_id: string
+          created_at: string
+          id: string
+          role: string
+          tool_calls: Json | null
+        }
+        Insert: {
+          content: string
+          conversation_id: string
+          created_at?: string
+          id?: string
+          role: string
+          tool_calls?: Json | null
+        }
+        Update: {
+          content?: string
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          role?: string
+          tool_calls?: Json | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "ai_conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ai_recommendations: {
+        Row: {
+          analysis: string
+          confidence: string
+          created_at: string
+          id: string
+          impact: string
+          merchant_id: string
+          observed_data: string
+          recommendation: string
+          status: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          analysis: string
+          confidence?: string
+          created_at?: string
+          id?: string
+          impact?: string
+          merchant_id: string
+          observed_data: string
+          recommendation: string
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          analysis?: string
+          confidence?: string
+          created_at?: string
+          id?: string
+          impact?: string
+          merchant_id?: string
+          observed_data?: string
+          recommendation?: string
+          status?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_recommendations_merchant_id_fkey"
+            columns: ["merchant_id"]
+            isOneToOne: false
+            referencedRelation: "merchants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       applications: {
         Row: {
           created_at: string
@@ -51,6 +174,169 @@ export type Database = {
             columns: ["opening_id"]
             isOneToOne: false
             referencedRelation: "job_openings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      commerce_orders: {
+        Row: {
+          amount: number
+          buyer_email: string | null
+          buyer_id: string | null
+          created_at: string
+          currency: string
+          id: string
+          merchant_id: string
+          product_id: string | null
+          quantity: number
+          razorpay_order_id: string | null
+          status: Database["public"]["Enums"]["commerce_order_status"]
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          buyer_email?: string | null
+          buyer_id?: string | null
+          created_at?: string
+          currency?: string
+          id?: string
+          merchant_id: string
+          product_id?: string | null
+          quantity?: number
+          razorpay_order_id?: string | null
+          status?: Database["public"]["Enums"]["commerce_order_status"]
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          buyer_email?: string | null
+          buyer_id?: string | null
+          created_at?: string
+          currency?: string
+          id?: string
+          merchant_id?: string
+          product_id?: string | null
+          quantity?: number
+          razorpay_order_id?: string | null
+          status?: Database["public"]["Enums"]["commerce_order_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "commerce_orders_merchant_id_fkey"
+            columns: ["merchant_id"]
+            isOneToOne: false
+            referencedRelation: "merchants"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "commerce_orders_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "commerce_products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      commerce_payments: {
+        Row: {
+          amount: number
+          created_at: string
+          currency: string
+          error_description: string | null
+          id: string
+          method: string | null
+          order_id: string
+          razorpay_order_id: string | null
+          razorpay_payment_id: string | null
+          status: Database["public"]["Enums"]["commerce_payment_status"]
+          updated_at: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          currency?: string
+          error_description?: string | null
+          id?: string
+          method?: string | null
+          order_id: string
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
+          status?: Database["public"]["Enums"]["commerce_payment_status"]
+          updated_at?: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          currency?: string
+          error_description?: string | null
+          id?: string
+          method?: string | null
+          order_id?: string
+          razorpay_order_id?: string | null
+          razorpay_payment_id?: string | null
+          status?: Database["public"]["Enums"]["commerce_payment_status"]
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "commerce_payments_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "commerce_orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      commerce_products: {
+        Row: {
+          active: boolean
+          category: string | null
+          created_at: string
+          currency: string
+          description: string | null
+          id: string
+          image_url: string | null
+          merchant_id: string
+          name: string
+          price: number
+          stock: number
+          updated_at: string
+        }
+        Insert: {
+          active?: boolean
+          category?: string | null
+          created_at?: string
+          currency?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          merchant_id: string
+          name: string
+          price: number
+          stock?: number
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          category?: string | null
+          created_at?: string
+          currency?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          merchant_id?: string
+          name?: string
+          price?: number
+          stock?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "commerce_products_merchant_id_fkey"
+            columns: ["merchant_id"]
+            isOneToOne: false
+            referencedRelation: "merchants"
             referencedColumns: ["id"]
           },
         ]
@@ -219,6 +505,36 @@ export type Database = {
           },
         ]
       }
+      merchants: {
+        Row: {
+          business_name: string
+          contact_email: string | null
+          created_at: string
+          currency: string
+          id: string
+          owner_id: string
+          updated_at: string
+        }
+        Insert: {
+          business_name: string
+          contact_email?: string | null
+          created_at?: string
+          currency?: string
+          id?: string
+          owner_id: string
+          updated_at?: string
+        }
+        Update: {
+          business_name?: string
+          contact_email?: string | null
+          created_at?: string
+          currency?: string
+          id?: string
+          owner_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null
@@ -341,6 +657,42 @@ export type Database = {
         }
         Relationships: []
       }
+      webhook_events: {
+        Row: {
+          created_at: string
+          error: string | null
+          event_id: string | null
+          event_type: string
+          id: string
+          payload: Json
+          processed: boolean
+          provider: string
+          signature: string | null
+        }
+        Insert: {
+          created_at?: string
+          error?: string | null
+          event_id?: string | null
+          event_type: string
+          id?: string
+          payload: Json
+          processed?: boolean
+          provider?: string
+          signature?: string | null
+        }
+        Update: {
+          created_at?: string
+          error?: string | null
+          event_id?: string | null
+          event_type?: string
+          id?: string
+          payload?: Json
+          processed?: boolean
+          provider?: string
+          signature?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -359,6 +711,7 @@ export type Database = {
       }
     }
     Enums: {
+      ai_agent_kind: "buyer" | "revenue"
       app_role: "student" | "officer" | "company"
       application_status:
         | "applied"
@@ -366,6 +719,18 @@ export type Database = {
         | "interviewed"
         | "selected"
         | "rejected"
+      commerce_order_status:
+        | "pending"
+        | "paid"
+        | "failed"
+        | "refunded"
+        | "cancelled"
+      commerce_payment_status:
+        | "created"
+        | "authorized"
+        | "captured"
+        | "failed"
+        | "refunded"
       internship_status:
         | "saved"
         | "applied"
@@ -500,6 +865,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
+      ai_agent_kind: ["buyer", "revenue"],
       app_role: ["student", "officer", "company"],
       application_status: [
         "applied",
@@ -507,6 +873,20 @@ export const Constants = {
         "interviewed",
         "selected",
         "rejected",
+      ],
+      commerce_order_status: [
+        "pending",
+        "paid",
+        "failed",
+        "refunded",
+        "cancelled",
+      ],
+      commerce_payment_status: [
+        "created",
+        "authorized",
+        "captured",
+        "failed",
+        "refunded",
       ],
       internship_status: [
         "saved",
