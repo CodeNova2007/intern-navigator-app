@@ -2,6 +2,7 @@
 // Public URL (no site auth) — security comes from HMAC signature verification
 // of the RAW request body before anything is processed.
 import { createFileRoute } from "@tanstack/react-router";
+import type { Json } from "@/integrations/supabase/types";
 
 export const Route = createFileRoute("/api/public/webhooks/razorpay")({
   server: {
@@ -53,7 +54,7 @@ export const Route = createFileRoute("/api/public/webhooks/razorpay")({
               provider: "razorpay",
               event_id: eventId,
               event_type: event.event ?? "unknown",
-              payload: event as unknown as Record<string, unknown>,
+              payload: event as unknown as Json,
               signature,
               processed: false,
             },
