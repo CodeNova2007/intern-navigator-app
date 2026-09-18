@@ -85,11 +85,28 @@ const experiences = [
 
 function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [visibleSections, setVisibleSections] = useState<Set<string>>(new Set());
 
   const closeMenu = () => setMenuOpen(false);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setVisibleSections((prev) => new Set(prev).add(entry.target.id));
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "-40px 0px -40px 0px" }
+    );
+    document.querySelectorAll("[data-reveal]").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="portfolio-page min-h-screen bg-background text-foreground">
+    <div className="portfolio-page dark min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-xl">
         <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-6 px-5 py-4 sm:px-8 lg:px-10">
           <a href="#home" className="flex min-w-0 items-center gap-3" onClick={closeMenu}>
