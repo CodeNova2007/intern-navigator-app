@@ -144,9 +144,13 @@ function Portfolio() {
       </header>
 
       <main>
-        <section id="home" className="portfolio-grid relative overflow-hidden border-b border-border/60">
+        <section id="home" data-reveal className="portfolio-grid relative overflow-hidden border-b border-border/60">
           <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-[1.15fr_0.85fr] lg:px-10 lg:py-40">
             <div className="portfolio-reveal">
+              <p className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-brand">
+                <span className="h-px w-8 bg-brand" />
+                B.Tech CSE (AI) student
+              </p>
               <p className="mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-brand">
                 <span className="h-px w-8 bg-brand" />
                 B.Tech CSE (AI) student
