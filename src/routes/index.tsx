@@ -16,7 +16,7 @@ import {
   TerminalSquare,
   X,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
@@ -85,11 +85,33 @@ const experiences = [
 
 function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [visibleSections, setVisibleSections] = useState<Set<string>>(new Set());
 
   const closeMenu = () => setMenuOpen(false);
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setVisibleSections((prev) => new Set(prev).add(entry.target.id));
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "-40px 0px -40px 0px" }
+    );
+    document.querySelectorAll("[data-reveal]").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  const revealClass = (id: string) =>
+    `transition-all duration-700 ease-out ${
+      visibleSections.has(id) ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+    }`;
+
   return (
-    <div className="portfolio-page min-h-screen bg-background text-foreground">
+    <div className="portfolio-page dark min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-50 border-b border-border/70 bg-background/90 backdrop-blur-xl">
         <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-6 px-5 py-4 sm:px-8 lg:px-10">
           <a href="#home" className="flex min-w-0 items-center gap-3" onClick={closeMenu}>
@@ -127,7 +149,7 @@ function Portfolio() {
       </header>
 
       <main>
-        <section id="home" className="portfolio-grid relative overflow-hidden border-b border-border/60">
+        <section id="home" data-reveal className="portfolio-grid relative overflow-hidden border-b border-border/60">
           <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-[1.15fr_0.85fr] lg:px-10 lg:py-40">
             <div className="portfolio-reveal">
               <p className="mb-6 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-brand">
@@ -179,7 +201,7 @@ function Portfolio() {
           </div>
         </section>
 
-        <section id="about" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-24 sm:px-8 lg:px-10 lg:py-32">
+        <section id="about" data-reveal className={`mx-auto max-w-7xl scroll-mt-24 px-5 py-24 sm:px-8 lg:px-10 lg:py-32 ${revealClass("about")}`}>
           <div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24">
             <SectionHeading eyebrow="01 / about" title="Curious by nature. Practical by choice." />
             <div className="max-w-3xl space-y-6 text-lg leading-8 text-muted-foreground">
@@ -194,7 +216,7 @@ function Portfolio() {
           </div>
         </section>
 
-        <section id="skills" className="scroll-mt-24 border-y border-border/70 bg-card/30">
+        <section id="skills" data-reveal className={`scroll-mt-24 border-y border-border/70 bg-card/30 ${revealClass("skills")}`}>
           <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:px-10 lg:py-32">
             <SectionHeading eyebrow="02 / skills" title="Tools I use to turn ideas into work." />
             <div className="mt-14 grid gap-px overflow-hidden border border-border bg-border sm:grid-cols-2">
@@ -211,7 +233,7 @@ function Portfolio() {
           </div>
         </section>
 
-        <section id="projects" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-24 sm:px-8 lg:px-10 lg:py-32">
+        <section id="projects" data-reveal className={`mx-auto max-w-7xl scroll-mt-24 px-5 py-24 sm:px-8 lg:px-10 lg:py-32 ${revealClass("projects")}`}>
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <SectionHeading eyebrow="03 / selected work" title="Projects built with purpose." />
             <span className="max-w-xs text-sm leading-6 text-muted-foreground">A small selection of academic and personal work. Project links can be added when available.</span>
@@ -222,7 +244,7 @@ function Portfolio() {
           </div>
         </section>
 
-        <section id="certifications" className="scroll-mt-24 border-y border-border/70 bg-card/30">
+        <section id="certifications" data-reveal className={`scroll-mt-24 border-y border-border/70 bg-card/30 ${revealClass("certifications")}`}>
           <div className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24 lg:px-10 lg:py-32">
             <SectionHeading eyebrow="04 / learning" title="Always adding another layer." />
             <div className="grid border-l border-border">
@@ -236,9 +258,17 @@ function Portfolio() {
           </div>
         </section>
 
-        <section id="contact" className="scroll-mt-24">
+        <section id="contact" data-reveal className={`scroll-mt-24 ${revealClass("contact")}`}>
           <div className="mx-auto grid max-w-7xl gap-14 px-5 py-24 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24 lg:px-10 lg:py-32">
-            <div><SectionHeading eyebrow="05 / contact" title="Let&apos;s connect." /><p className="mt-7 max-w-md leading-7 text-muted-foreground">Interested in collaborating, discussing projects, or connecting professionally? Feel free to reach out.</p><div className="mt-9 space-y-4 text-sm"><ContactLink icon={Mail} label="Email" value="[YOUR EMAIL]" href="mailto:[YOUR EMAIL]" /><ContactLink icon={Linkedin} label="LinkedIn" value="[YOUR LINKEDIN URL]" href="#contact" /><ContactLink icon={Github} label="GitHub" value="[YOUR GITHUB URL]" href="#contact" /></div></div>
+            <div>
+              <SectionHeading eyebrow="05 / contact" title="Let&apos;s connect." />
+              <p className="mt-7 max-w-md leading-7 text-muted-foreground">Interested in collaborating, discussing projects, or connecting professionally? Feel free to reach out.</p>
+              <div className="mt-9 space-y-4 text-sm">
+                <ContactLink icon={Mail} label="Email" value="[YOUR EMAIL]" href="mailto:[YOUR EMAIL]" />
+                <ContactLink icon={Linkedin} label="LinkedIn" value="[YOUR LINKEDIN URL]" href="#contact" />
+                <ContactLink icon={Github} label="GitHub" value="[YOUR GITHUB URL]" href="#contact" />
+              </div>
+            </div>
             <form className="border border-border bg-card/50 p-6 sm:p-9" onSubmit={(event) => event.preventDefault()}>
               <div className="grid gap-6 sm:grid-cols-2"><FormField label="Name" placeholder="Your name" /><FormField label="Email" type="email" placeholder="you@example.com" /></div>
               <div className="mt-6"><label htmlFor="message" className="mb-2 block text-sm text-foreground">Message</label><textarea id="message" name="message" rows={6} placeholder="Tell me a little about your idea..." className="w-full resize-none border border-input bg-background px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-ring focus:ring-1 focus:ring-ring" /></div>
