@@ -53,7 +53,7 @@ export const Route = createFileRoute("/api/public/webhooks/razorpay")({
               provider: "razorpay",
               event_id: eventId,
               event_type: event.event ?? "unknown",
-              payload: event as unknown as Record<string, unknown>,
+              payload: event as unknown as Json,
               signature,
               processed: false,
             },
