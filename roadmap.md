@@ -2,9 +2,8 @@
 
 ## In progress
 - Finish the real AI Commerce Agent payment, webhook, analytics, and buyer workflows.
-- Add a polished public portfolio homepage for a B.Tech CSE (AI) student.
+- Build the SkillForge AI public learning and career workspace.
 
-## Portfolio scope
-- Dark responsive single-page portfolio with Home, About, Skills, Projects, Certifications, and Contact sections.
-- Editable placeholders for personal contact and project links; no invented achievements or credentials.
-- Working section navigation, project/contact actions, subtle entrance motion, and mobile-friendly layout.
+## SkillForge AI scope
+- Public EdTech startup homepage with learning roadmaps, Project Lab, ForgeAI demo, dashboard, career hub, achievements, resources, About, and Contact.
+- Interactive frontend demonstrations for roadmap switching, AI chat prompts, project filters, career checklist, resource search/filtering, and contact submission feedback.
