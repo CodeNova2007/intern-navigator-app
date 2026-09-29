@@ -33,6 +33,7 @@ import {
   X,
   Zap,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { FormEvent, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
@@ -220,7 +221,7 @@ function SkillForge() {
             ["02", "Learn the essentials", "Short lessons and practice keep the next step clear.", BookOpen],
             ["03", "Build proof of work", "Turn concepts into projects you can explain and share.", Code2],
             ["04", "Get career ready", "Use practical checklists to show up with confidence.", Target],
-          ].map(([number, title, description, Icon]) => <div key={number} className="bg-background p-7 transition-colors hover:bg-accent/40 sm:p-8"><span className="font-mono text-xs text-brand">{number}</span><Icon className="mt-12 h-6 w-6 text-brand" /><h3 className="mt-6 font-display text-xl font-semibold">{title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{description}</p></div>)}</div>
+          ].map((item) => { const [number, title, description, Icon] = item as [string, string, string, LucideIcon]; return <div key={number} className="bg-background p-7 transition-colors hover:bg-accent/40 sm:p-8"><span className="font-mono text-xs text-brand">{number}</span><Icon className="mt-12 h-6 w-6 text-brand" /><h3 className="mt-6 font-display text-xl font-semibold">{title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{description}</p></div>; })}</div>
         </section>
 
         <section id="roadmaps" className="scroll-mt-24 border-y border-border/70 bg-card/25">
